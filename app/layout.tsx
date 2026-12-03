@@ -15,11 +15,9 @@ export default function RootLayout({
   return (
     <html lang="cs">
       <body>
-        <div className="d-flex">
+        <div className="d-flex min-vh-100">
           <Sidebar />
-
-          {/* Hlavní obsahová část */}
-          <main className="flex-grow-1 bg-dark min-vh-100 p-4">
+          <main className="flex-grow-1 min-w-0 p-4">
             {children}
           </main>
         </div>
