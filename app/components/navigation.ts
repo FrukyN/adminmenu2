@@ -1,0 +1,16 @@
+export const navItems = [
+  { label: 'Dashboard', href: '/', icon: 'bi-speedometer2' },
+  { label: 'Hráči', href: '/hraci', icon: 'bi-people' },
+  { label: 'Bany', href: '/bany', icon: 'bi-person-slash' },
+  { label: 'Vozidla', href: '/vozidla', icon: 'bi-car-front' },
+  { label: 'Frakce', href: '/frakce', icon: 'bi-shield' },
+  { label: 'Ekonomika', href: '/ekonomika', icon: 'bi-cash-stack' },
+  { label: 'Whitelist', href: '/whitelist', icon: 'bi-card-checklist' },
+  { label: 'Reporty', href: '/reporty', icon: 'bi-flag' },
+  { label: 'Chat', href: '/chat', icon: 'bi-chat-dots' },
+  { label: 'Logy', href: '/logy', icon: 'bi-journal-text' },
+  { label: 'Databáze addonů', href: '/databaze-addon', icon: 'bi-puzzle' },
+  { label: 'Nastavení', href: '/nastaveni', icon: 'bi-gear' },
+  { label: 'Správa adminů', href: '/sprava-adminu', icon: 'bi-person-gear' },
+  { label: 'Admin log', href: '/admin-log', icon: 'bi-shield-check' },
+];
