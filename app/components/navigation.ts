@@ -9,8 +9,8 @@ export const navItems = [
   { label: 'Reporty', href: '/reporty', icon: 'bi-flag' },
   { label: 'Chat', href: '/chat', icon: 'bi-chat-dots' },
   { label: 'Logy', href: '/logy', icon: 'bi-journal-text' },
-  { label: 'Databáze addonů', href: '/databaze-addon', icon: 'bi-puzzle' },
+  { label: 'Databáze addonů', href: '/da', icon: 'bi-puzzle' },
   { label: 'Nastavení', href: '/nastaveni', icon: 'bi-gear' },
-  { label: 'Správa adminů', href: '/sprava-adminu', icon: 'bi-person-gear' },
-  { label: 'Admin log', href: '/admin-log', icon: 'bi-shield-check' },
+  { label: 'Správa adminů', href: '/spravaadminu', icon: 'bi-person-gear' },
+  { label: 'Admin log', href: '/adminlogy', icon: 'bi-shield-check' },
 ];

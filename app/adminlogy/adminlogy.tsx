@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { navItems } from '../components/navigation';
+import { navItems } from './components/navigation';
 
 const descriptions: Record<string, string> = {
   hraci: 'Přehled hráčů, jejich postav a aktuálního připojení.',
