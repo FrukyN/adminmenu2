@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import Sidebar from './components/sidebar';
+import Sidebar from '../components/sidebar';
 
 export const metadata: Metadata = {
   title: 'FiveM Admin Panel',

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { navItems } from './components/navigation';
+import { navItems } from '../components/navigation';
 
 export default function DashboardPage() {
   return (
