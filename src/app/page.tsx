@@ -1,123 +1,58 @@
 import Link from 'next/link';
 import { navItems } from '../components/navigation';
 
-export default function DashboardPage() {
+export default function LoginPage() {
   return (
-    <div className="container py-4">
-      <div className="mb-2">
-        <span className="badge bg-secondary js-whoami">
-          Přihlášen jako: …
-        </span>
-      </div>
+    <main className="container min-vh-100 d-flex flex-column justify-content-center align-items-center py-4">
+      <div className="w-100" style={{ maxWidth: "440px" }}>
+        {/* Hlavní přihlašovací karta */}
+        <div className="card shadow-sm">
+          <div className="card-body p-4 p-sm-5 text-center">
+            <div className="mb-3">
+            </div>
 
-      <h1 className="display-5 fw-bold">Dashboard</h1>
-      <p className="lead text-muted mb-4">
-        Živý přehled serveru a administrátorských statistik.
-      </p>
+            <h1 className="h3 fw-bold mb-2">Přihlášení do administrace</h1>
+            <p className="text-muted small mb-4">
+              Pro vstup do správy serveru se ověř pomocí svého Discord účtu.
+            </p>
 
-      {/* První řada statistik */}
-      <div className="row g-3 mb-3">
-        <div className="col-md-4">
-          <div className="card h-100 shadow-sm">
-            <div className="card-body">
-              <div className="text-muted small text-uppercase mb-1">Online</div>
-              <div className="fs-4 fw-bold" id="statOnlinePlayers">24 / 64</div>
+            {/* Tlačítko Přihlásit přes Discord */}
+            <a
+              href="/api/auth/discord-callback"
+              id="btnDiscordLogin"
+              className="btn btn-lg w-100 text-white fw-semibold d-flex align-items-center justify-content-center gap-2 mb-4"
+              style={{ backgroundColor: "#5865F2", borderColor: "#5865F2" }}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="22"
+                height="22"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612" />
+              </svg>
+              <span>Přihlásit přes Discord</span>
+            </a>
+
+            {/* Informační blok */}
+            <div className="alert alert-secondary text-start small mb-0">
+              <div className="fw-semibold mb-1">Informace k přístupu:</div>
+              <ul className="mb-0 ps-3">
+                <li>Přístup mají pouze členové admin týmu s přidělenou rolí.</li>
+                <li>Všechny přihlášení a provedené akce se automaticky logují.</li>
+                <li>Panel nevyžaduje přístup k tvému heslu na Discordu.</li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <div className="col-md-4">
-          <div className="card h-100 shadow-sm">
-            <div className="card-body">
-              <div className="text-muted small text-uppercase mb-1">Aktivní Admini</div>
-              <div className="fs-4 fw-bold" id="statActiveAdmins">2</div>
-            </div>
-          </div>
-        </div>
-
-        <div className="col-md-4">
-          <div className="card h-100 shadow-sm">
-            <div className="card-body">
-              <div className="text-muted small text-uppercase mb-1">Čekající Reporty</div>
-              <div className="fs-4 fw-bold text-danger" id="statPendingReports">3</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Druhá řada statistik */}
-      <div className="row g-3 mb-4">
-        <div className="col-md-4">
-          <div className="card h-100 shadow-sm">
-            <div className="card-body">
-              <div className="text-muted small text-uppercase mb-1">Server status</div>
-              <div className="fs-4 fw-bold text-success" id="statStatus">Online</div>
-            </div>
-          </div>
-        </div>
-
-        <div className="col-md-4">
-          <div className="card h-100 shadow-sm">
-            <div className="card-body">
-              <div className="text-muted small text-uppercase mb-1">Uptime</div>
-              <div className="fs-4 fw-bold" id="statUptime">1 day, 2 hours</div>
-            </div>
-          </div>
-        </div>
-
-        <div className="col-md-4">
-          <div className="card h-100 shadow-sm">
-            <div className="card-body">
-              <div className="text-muted small text-uppercase mb-1">Další restart</div>
-              <div className="fs-4 fw-bold" id="statNextRestart">1 hour</div>
-            </div>
-          </div>
+        {/* Spodní stavový řádek */}
+        <div className="text-center text-muted small mt-3">
+          Stav autentizace: <span className="text-success fw-medium">Online</span>
         </div>
       </div>
-
-      {/* Akční tlačítka */}
-      <div className="d-flex flex-wrap gap-2">
-        <button
-          type="button"
-          className="btn btn-danger"
-          data-action="offserver"
-          data-confirm="Opravdu chceš vypnout server pro všechny hráče?"
-        >
-          Vypnout server
-        </button>
-        <button
-          type="button"
-          className="btn btn-warning"
-          data-action="restartWarning"
-          data-confirm="Odeslat všem hráčům varování o blížícím se restartu?"
-        >
-          Restart serveru
-        </button>
-        <button
-          type="button"
-          className="btn btn-danger"
-          data-action="kickAll"
-          data-confirm="Opravdu chceš vyhodit VŠECHNY hráče ze serveru?"
-        >
-          Vyhodit všechny hráče
-        </button>
-        <button
-          type="button"
-          className="btn btn-outline-secondary"
-          id="btnSendAnnouncement"
-          data-action="sendAnnouncement"
-        >
-          Odeslat oznámení
-        </button>
-        <button
-          type="button"
-          className="btn btn-outline-secondary"
-          id="btnPlannedrestart"
-          data-action="plannedrestart"
-        >
-          Naplánovat restart
-        </button>
-      </div>
-    </div>
+    </main>
   );
 }
